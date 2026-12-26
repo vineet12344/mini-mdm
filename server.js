@@ -59,10 +59,6 @@ app.patch("/devices/:id",(req,res)=>{
         return res.status(error.statusCode).json({"error": error.error})
     }
 
-    if(!contains.includes(ID)) {
-        return res.status(404).json({"error": "device not found"})
-    }
-
     const device = devices.find(d => d.id === ID)
     if (!device) { return res.status(404).json() }
     device.online = body.online
